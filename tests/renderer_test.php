@@ -129,6 +129,22 @@ final class renderer_test extends advanced_testcase {
     }
 
     /**
+     * A link with several parameters keeps all of them.
+     *
+     * A moodle_url cast to string is already escaped, so handing the object to the template
+     * escaped "&" twice and the browser sent "amp;action" instead of "action".
+     */
+    public function test_item_link_keeps_every_parameter(): void {
+        $url = new moodle_url('/mod/assign/view.php', ['id' => 15, 'action' => 'grading']);
+        $context = $this->renderer->prepare_issue_for_template($this->make_issue(['url' => $url]), 3, 'pending');
+        $html = $this->renderer->render_block_summary([$this->make_issue(['url' => $url])], 3, true);
+
+        $this->assertSame($url->out(false), $context['url']);
+        $this->assertStringContainsString('href="' . $url->out(true) . '"', $html);
+        $this->assertStringNotContainsString('&amp;amp;', $html);
+    }
+
+    /**
      * The item icon is decorative: the title next to it is the only text a screen reader gets.
      *
      * The title is already HTML from format_string(), so repeating it in the alt attribute

@@ -90,6 +90,14 @@ class renderer extends plugin_renderer_base {
             $icon = $this->output->image_url($icon)->out(false);
         }
 
+        // The template escapes the link itself, so it needs the raw URL: a moodle_url cast to string
+        // is already escaped, and the second escape turns "&" into "&amp;amp;", dropping every
+        // parameter after the first one.
+        $url = $issue['url'];
+        if ($url instanceof moodle_url) {
+            $url = $url->out(false);
+        }
+
         // Prepare context.
         $context = [
             'id' => $issue['id'] ?? random_string(10),
@@ -100,7 +108,7 @@ class renderer extends plugin_renderer_base {
             'docid' => $docid,
             'icon' => $icon,
             'title' => format_string($issue['title']), // Safe HTML output.
-            'url' => ($issue['url'] && $issue['url'] != '#') ? $issue['url'] : false,
+            'url' => ($url && $url !== '#') ? $url : false,
             'severity_high' => (isset($issue['severity']) && $issue['severity'] === 'high'),
             'courseid' => $courseid,
             'can_mark_done' => ($mode === 'pending' && $issue['type'] === 'manual'),
