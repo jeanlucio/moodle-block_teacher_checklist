@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [v1.3.4] — 2026-12-14
+
+### Fixed
+
+- **Links that opened the wrong page** — links of automatic items now keep
+  every parameter. The "awaiting grading" link opens the assignment's grading
+  table instead of its main page, and after editing an activity from the
+  checklist the teacher returns to that activity instead of the course page.
+- **Screen readers reading item titles twice** — the item icon is now
+  decorative, so a screen reader reads each title once, without HTML entities
+  such as "amp" in names that contain "&".
+- **Unused Dashboard permission** — the block can only be added to course
+  pages, so the "Add a new Teacher Checklist block to Dashboard" capability,
+  which had no effect, was removed from the role definitions.
+
 ## [v1.3.3] — 2026-10-19
 
 ### Fixed
