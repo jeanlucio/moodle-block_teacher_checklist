@@ -129,6 +129,21 @@ final class renderer_test extends advanced_testcase {
     }
 
     /**
+     * The item icon is decorative: the title next to it is the only text a screen reader gets.
+     *
+     * The title is already HTML from format_string(), so repeating it in the alt attribute
+     * escaped it a second time ("Q&amp;amp;A") and made screen readers read it twice.
+     */
+    public function test_item_icon_is_decorative(): void {
+        $html = $this->renderer->render_block_summary([$this->make_issue(['title' => 'Q&A session'])], 3, true);
+
+        $this->assertSame(1, preg_match('/<img [^>]*class="icon me-2"[^>]*>/', $html, $matches));
+        $this->assertStringContainsString('alt=""', $matches[0]);
+        $this->assertStringNotContainsString('&amp;amp;', $html);
+        $this->assertStringContainsString('Q&amp;A session', $html);
+    }
+
+    /**
      * Each tab offers only the actions that make sense for its items.
      *
      * @dataProvider mode_provider

@@ -60,12 +60,12 @@
     }
 }}
 <div class="container-fluid p-0 block-teacher-checklist-view">
-    
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>{{checklist_title}}</h2>
         <div class="form-check form-switch" title="{{#str}} scan_enabled_help, block_teacher_checklist {{/str}}">
-            <input class="form-check-input toggle-scan-switch" type="checkbox" id="toggleScan" 
-                   data-courseid="{{courseid}}" 
+            <input class="form-check-input toggle-scan-switch" type="checkbox" id="toggleScan"
+                   data-courseid="{{courseid}}"
                    {{#is_scan_active}}checked{{/is_scan_active}}>
             <label class="form-check-label small text-muted" for="toggleScan">
                 {{#str}} scan_enabled, block_teacher_checklist {{/str}}
@@ -77,27 +77,27 @@
         <div class="card-body">
             <form method="post" action="{{action_url}}">
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
-                
+
                 <div class="mb-2">
                     <label for="manual_title" class="form-label fw-bold">
                         {{#str}} new_manual_item, block_teacher_checklist {{/str}}
                     </label>
                 </div>
-                
+
                 <div class="d-flex align-items-center">
-                    <input type="text" 
-                           name="manual_title" 
-                           id="manual_title" 
-                           class="form-control me-2 flex-grow-1" 
-                           placeholder="{{#str}} placeholder_manual, block_teacher_checklist {{/str}}" 
+                    <input type="text"
+                           name="manual_title"
+                           id="manual_title"
+                           class="form-control me-2 flex-grow-1"
+                           placeholder="{{#str}} placeholder_manual, block_teacher_checklist {{/str}}"
                            required>
-                    
+
                     <button type="submit" class="btn btn-primary text-nowrap">
                         {{#str}} add_btn, block_teacher_checklist {{/str}}
                     </button>
                 </div>
             </form>
-           
+
             <div class="mt-2">
                 <a class="small text-muted text-decoration-none" data-bs-toggle="collapse" data-toggle="collapse"
                    href="#helpManual" role="button" aria-expanded="false" aria-controls="helpManual">
@@ -143,7 +143,7 @@
     </ul>
 
     <div class="tab-content border border-top-0 p-3 bg-white" id="myTabContent">
-        
+
         <div class="tab-pane fade show active" id="pending" role="tabpanel" aria-labelledby="pending-tab">
             <div class="d-flex align-items-center mb-3 bg-light p-2 rounded border bulk-toolbar{{^has_pending}} d-none{{/has_pending}}">
                 <div class="form-check ms-2 me-3">

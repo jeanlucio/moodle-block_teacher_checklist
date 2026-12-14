@@ -25,15 +25,6 @@
 defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
-    'block/teacher_checklist:myaddinstance' => [
-        'captype' => 'write',
-        'contextlevel' => CONTEXT_SYSTEM,
-        'archetypes' => [
-            'user' => CAP_ALLOW,
-        ],
-        'clonepermissionsfrom' => 'moodle/my:manageblocks',
-    ],
-
     'block/teacher_checklist:addinstance' => [
         'riskbitmask' => RISK_SPAM | RISK_XSS,
         'captype' => 'write',

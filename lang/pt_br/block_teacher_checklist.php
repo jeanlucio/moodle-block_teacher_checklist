@@ -80,5 +80,4 @@ $string['tab_done'] = 'Minhas Tarefas Feitas';
 $string['tab_ignored'] = 'Ignorados';
 $string['tab_pending'] = 'Pendentes';
 $string['teacher_checklist:addinstance'] = 'Adicionar novo bloco de Checklist';
-$string['teacher_checklist:myaddinstance'] = 'Adicionar novo bloco de Checklist ao Painel';
 $string['view_full_report'] = 'Ver checklist completo';

@@ -80,5 +80,4 @@ $string['tab_done'] = 'My Completed Tasks';
 $string['tab_ignored'] = 'Ignored';
 $string['tab_pending'] = 'Pending';
 $string['teacher_checklist:addinstance'] = 'Add a new Teacher Checklist block';
-$string['teacher_checklist:myaddinstance'] = 'Add a new Teacher Checklist block to Dashboard';
 $string['view_full_report'] = 'View full report';

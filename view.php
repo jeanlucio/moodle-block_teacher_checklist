@@ -82,7 +82,7 @@ foreach ($manualrecords as $rec) {
         'type' => 'manual',
         'subtype' => '',
         'docid' => 0,
-        'title' => format_string($rec->title), // Using format_string for security.
+        'title' => $rec->title, // The renderer formats it.
         'url' => '#',
         'icon' => $OUTPUT->image_url('t/edit'),
         'status' => (int)$rec->status,

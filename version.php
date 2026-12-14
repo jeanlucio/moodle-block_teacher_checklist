@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_teacher_checklist';
-$plugin->version   = 2026101900;
+$plugin->version   = 2026121400;
 $plugin->requires  = 2024100700; // Requires Moodle 4.5 or later.
 $plugin->supported = [405, 503];
 $plugin->maturity  = MATURITY_STABLE;

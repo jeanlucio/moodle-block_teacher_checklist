@@ -165,4 +165,12 @@ final class checklist_block_test extends advanced_testcase {
     public function test_applicable_formats(): void {
         $this->assertSame(['course-view' => true], $this->make_block()->applicable_formats());
     }
+
+    /**
+     * The block never goes on the Dashboard, so it defines no capability for adding it there.
+     */
+    public function test_no_dashboard_capability(): void {
+        $this->assertNull(get_capability_info('block/teacher_checklist:myaddinstance'));
+        $this->assertNotNull(get_capability_info('block/teacher_checklist:addinstance'));
+    }
 }

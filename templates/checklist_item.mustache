@@ -42,7 +42,7 @@
     data-region="checklist-item"
     data-id="{{id}}"
     data-item-type="{{type}}">
-    
+
     <div class="d-flex align-items-center">
         {{#bulkable}}
         <input class="form-check-input item-checkbox position-static m-0 me-3" type="checkbox"
@@ -57,8 +57,8 @@
             {{#number}}
                 <span class="item-number text-dark me-2 fw-bold">{{number}}.</span>
             {{/number}}
-            <img src="{{icon}}" class="icon me-2" alt="{{title}}">
-            
+            <img src="{{icon}}" class="icon me-2" alt="">
+
             <div class="item-details">
                 {{#url}}
                     <a href="{{url}}" target="_blank" class="text-break fw-bold text-decoration-none">
@@ -68,7 +68,7 @@
                 {{^url}}
                     <span class="text-break fw-bold">{{{title}}}</span>
                 {{/url}}
-                
+
                 {{#severity_high}}
                     <span class="badge bg-danger text-white ms-1">{{#str}} high, block_teacher_checklist {{/str}}</span>
                 {{/severity_high}}
