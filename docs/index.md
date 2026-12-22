@@ -18,6 +18,11 @@ lang: en
 
 <p class="page-hint">👈 Use the sidebar to jump to any section on this page.</p>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/Fg-AFWiTego" title="Teacher Checklist — Moodle Plugin Walkthrough (English)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption">🎬 <a href="https://youtu.be/Fg-AFWiTego" target="_blank" rel="noopener">Watch on YouTube (English)</a> · <a href="https://youtu.be/xTmSeyuIDR4" target="_blank" rel="noopener">Assistir em Português</a></p>
+
 ---
 
 <span id="features"></span>

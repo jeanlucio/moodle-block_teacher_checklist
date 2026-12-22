@@ -18,6 +18,11 @@ O **Teacher Checklist** é um bloco para Moodle que ajuda professores a verifica
 
 <p class="page-hint">👈 Use a barra lateral para pular direto a qualquer seção desta página.</p>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/xTmSeyuIDR4" title="Checklist do Professor — Demonstração do plugin para Moodle (Português)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption">🎬 <a href="https://youtu.be/xTmSeyuIDR4" target="_blank" rel="noopener">Assistir no YouTube (Português)</a> · <a href="https://youtu.be/Fg-AFWiTego" target="_blank" rel="noopener">Watch in English</a></p>
+
 ---
 
 <span id="features"></span>
