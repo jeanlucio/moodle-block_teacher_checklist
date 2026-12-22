@@ -23,7 +23,7 @@ The block lists what is pending in the course page; a dashboard groups every ite
 
 📚 **[Full documentation](https://jeanlucio.github.io/moodle-block_teacher_checklist/)** — features, the list of automatic checks, usage guide, the public API for other plugins, the test suite, and security details.
 
-🎬 **[Video walkthrough (YouTube)](https://youtu.be/Fg-AFWiTego)** — quick 3-minute overview of the plugin in Moodle 5.3 ([also in Portuguese](https://youtu.be/xTmSeyuIDR4)).
+🎬 **[Video walkthrough (YouTube)](https://youtu.be/Fg-AFWiTego)** — quick 3-minute overview of the plugin ([also in Portuguese](https://youtu.be/xTmSeyuIDR4)).
 
 ### 📦 Requirements
 
@@ -71,7 +71,7 @@ O bloco lista o que está pendente na página do curso; um painel agrupa todos o
 
 📚 **[Documentação completa](https://jeanlucio.github.io/moodle-block_teacher_checklist/pt.html)** — funcionalidades, a lista de verificações automáticas, guia de uso, a API pública para outros plugins, a suíte de testes e detalhes de segurança.
 
-🎬 **[Vídeo demonstrativo (YouTube)](https://youtu.be/xTmSeyuIDR4)** — visão geral de 3 minutos do plugin no Moodle 5.3 ([também em inglês](https://youtu.be/Fg-AFWiTego)).
+🎬 **[Vídeo demonstrativo (YouTube)](https://youtu.be/xTmSeyuIDR4)** — visão geral de 3 minutos do plugin ([também em inglês](https://youtu.be/Fg-AFWiTego)).
 
 ### 📦 Requisitos
 
