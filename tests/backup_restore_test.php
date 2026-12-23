@@ -95,12 +95,17 @@ final class backup_restore_test extends advanced_testcase {
     }
 
     /**
-     * Backs up the source course and restores it on top of the destination course.
+     * Backs up the source course and restores it into the destination course.
      *
      * @param \stdClass $source Course to back up.
      * @param \stdClass $destination Course that receives the restore.
+     * @param int $target Restore target, adding to the destination content or deleting it first.
      */
-    private function backup_and_restore(\stdClass $source, \stdClass $destination): void {
+    private function backup_and_restore(
+        \stdClass $source,
+        \stdClass $destination,
+        int $target = \backup::TARGET_EXISTING_ADDING
+    ): void {
         $admin = get_admin();
 
         $bc = new \backup_controller(
@@ -127,7 +132,7 @@ final class backup_restore_test extends advanced_testcase {
             \backup::INTERACTIVE_NO,
             \backup::MODE_GENERAL,
             $admin->id,
-            \backup::TARGET_EXISTING_ADDING
+            $target
         );
         $rc->execute_precheck();
         $rc->execute_plan();
@@ -182,6 +187,29 @@ final class backup_restore_test extends advanced_testcase {
         $this->backup_and_restore($source, $destination);
 
         $this->assertEquals(0, $this->count_rows($destination->id, 'config'));
+        $this->assertTrue((new scanner($destination))->is_active());
+    }
+
+    /**
+     * A restore that deletes the destination content drops its old rows and takes the switch from the backup.
+     */
+    public function test_restore_deleting_content_replaces_the_checklist(): void {
+        global $DB;
+
+        $source = $this->getDataGenerator()->create_course();
+        $destination = $this->getDataGenerator()->create_course();
+        $this->add_block($source);
+        $this->add_row($source->id, 'config', 'scan_enabled', 1, '');
+        $this->add_row($source->id, 'manual', '', 0, 'New task');
+        $this->add_row($destination->id, 'config', 'scan_enabled', 0, '');
+        $this->add_row($destination->id, 'manual', '', 0, 'Old task');
+        $this->add_row($destination->id, 'auto', 'course_nosummary', 2, '');
+
+        $this->backup_and_restore($source, $destination, \backup::TARGET_EXISTING_DELETING);
+
+        $records = $DB->get_records('block_teacher_checklist', ['courseid' => $destination->id, 'type' => 'manual']);
+        $this->assertEquals(['New task'], array_values(array_column($records, 'title')));
+        $this->assertEquals(0, $this->count_rows($destination->id, 'auto'));
         $this->assertTrue((new scanner($destination))->is_active());
     }
 

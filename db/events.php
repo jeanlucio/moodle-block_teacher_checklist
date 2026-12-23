@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $observers = [
     [
-        'eventname' => \core\event\course_deleted::class,
-        'callback'  => \block_teacher_checklist\observer::class . '::course_deleted',
+        'eventname' => \core\event\course_content_deleted::class,
+        'callback'  => \block_teacher_checklist\observer::class . '::course_content_deleted',
     ],
 ];

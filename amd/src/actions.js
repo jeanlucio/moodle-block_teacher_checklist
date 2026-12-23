@@ -22,8 +22,15 @@
  */
 define(['jquery', 'core/ajax', 'core/notification', 'core/str'], function($, Ajax, Notification, Str) {
 
+    // The block and view.php both call init(), and the listeners on the body must be bound only once.
+    let initialised = false;
+
     return {
         init: function() {
+            if (initialised) {
+                return;
+            }
+            initialised = true;
 
             // Strings pre-loaded for dynamic button creation.
             var strings = {markdone: '', ignore: '', restore: ''};

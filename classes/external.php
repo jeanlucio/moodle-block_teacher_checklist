@@ -41,8 +41,8 @@ class external extends external_api {
     public static function toggle_item_status_parameters(): external_function_parameters {
         return new external_function_parameters([
             'courseid' => new external_value(PARAM_INT, 'Course ID'),
-            'type'     => new external_value(PARAM_ALPHA, 'Item type: auto or manual'),
-            'subtype'  => new external_value(PARAM_TEXT, 'Subtype (e.g. mod_assign)', VALUE_DEFAULT, ''),
+            'type'     => new external_value(PARAM_ALPHA, 'Item type: manual, auto or config'),
+            'subtype'  => new external_value(PARAM_ALPHANUMEXT, 'Subtype (e.g. mod_assign_nodate)', VALUE_DEFAULT, ''),
             'docid'    => new external_value(PARAM_INT, 'Document ID or Instance ID', VALUE_DEFAULT, 0),
             'status'   => new external_value(PARAM_INT, 'Status: 0=Pending, 1=Done, 2=Ignored'),
         ]);
@@ -80,12 +80,19 @@ class external extends external_api {
         self::validate_context($context);
         require_capability('moodle/course:update', $context);
 
-        // 4. Update Logic.
+        // 4. Business rules: only the combinations the interface can produce are accepted.
+        self::validate_item($params['type'], $params['subtype'], $params['docid'], $params['status']);
+
+        // 5. Update Logic.
 
         // CASE 1: MANUAL ITEM
         // For manual items, 'docid' passed from JS acts as the record 'id'.
         if ($params['type'] === 'manual') {
-            $record = $DB->get_record('block_teacher_checklist', ['id' => $params['docid'], 'courseid' => $params['courseid']]);
+            $record = $DB->get_record('block_teacher_checklist', [
+                'id' => $params['docid'],
+                'courseid' => $params['courseid'],
+                'type' => 'manual',
+            ]);
             if ($record) {
                 // The userid of a manual item stays its author, so a privacy request touches only what that user wrote.
                 $record->status = $params['status'];
@@ -122,6 +129,38 @@ class external extends external_api {
         }
 
         return ['success' => true];
+    }
+
+    /**
+     * Rejects a type, subtype, document ID and status combination that the interface never sends.
+     *
+     * Manual items are identified by their record ID only. Automatic items can be restored or ignored, never
+     * marked as done. The only configuration row is the automatic-scan switch of the course.
+     *
+     * @param string $type Item type.
+     * @param string $subtype Item subtype.
+     * @param int $docid Document ID.
+     * @param int $status Requested status, already known to be 0, 1 or 2.
+     * @throws \invalid_parameter_exception When the combination is not allowed.
+     */
+    private static function validate_item(string $type, string $subtype, int $docid, int $status): void {
+        switch ($type) {
+            case 'manual':
+                $isvalid = true;
+                break;
+            case 'auto':
+                $isvalid = in_array($subtype, scanner::AUTO_SUBTYPES, true) && $status !== 1;
+                break;
+            case 'config':
+                $isvalid = $subtype === 'scan_enabled' && $docid === 0 && $status !== 2;
+                break;
+            default:
+                $isvalid = false;
+        }
+
+        if (!$isvalid) {
+            throw new \invalid_parameter_exception('Invalid combination of type, subtype, docid and status.');
+        }
     }
 
     /**

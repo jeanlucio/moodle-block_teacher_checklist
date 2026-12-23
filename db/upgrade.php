@@ -34,8 +34,14 @@ function xmldb_block_teacher_checklist_upgrade($oldversion) {
 
     $dbman = $DB->get_manager();
 
-    // Moodle v4.0.0 release upgrade line.
-    // Put any upgrade step following this.
+    if ($oldversion < 2026122300) {
+        // The privacy provider searches this table by user alone.
+        $table = new xmldb_table('block_teacher_checklist');
+        $key = new xmldb_key('fk_user', XMLDB_KEY_FOREIGN, ['userid'], 'user', ['id']);
+        $dbman->add_key($table, $key);
+
+        upgrade_block_savepoint(true, 2026122300, 'teacher_checklist');
+    }
 
     return true;
 }

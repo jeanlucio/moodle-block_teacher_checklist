@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * PHPUnit tests for the course_deleted observer.
+ * PHPUnit tests for the course_content_deleted observer.
  *
  * @package    block_teacher_checklist
  * @copyright  2026 Jean Lúcio
@@ -27,7 +27,7 @@ namespace block_teacher_checklist;
 use advanced_testcase;
 
 /**
- * Tests for the block_teacher_checklist course_deleted observer.
+ * Tests for the block_teacher_checklist course_content_deleted observer.
  *
  * @package    block_teacher_checklist
  * @copyright  2026 Jean Lúcio

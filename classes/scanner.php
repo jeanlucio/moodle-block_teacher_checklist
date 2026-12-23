@@ -34,6 +34,24 @@ class scanner {
      */
     const GRADEBOOK_VIRTUAL_DOCID = -1;
 
+    /** @var string[] Every subtype an automatic issue can have. */
+    const AUTO_SUBTYPES = [
+        'completion_disabled',
+        'course',
+        'course_noenddate',
+        'course_nosummary',
+        'gradebook',
+        'mod_assign_grading',
+        'mod_assign_nodate',
+        'mod_assign_nodesc',
+        'mod_forum_empty',
+        'mod_forum_nodesc',
+        'mod_quiz_empty',
+        'mod_quiz_grading',
+        'mod_quiz_insecure',
+        'section',
+    ];
+
     /** @var stdClass The course object. */
     protected $course;
 
@@ -83,6 +101,7 @@ class scanner {
             'courseid' => $this->course->id,
             'type' => 'config',
             'subtype' => 'scan_enabled',
+            'docid' => 0,
         ]);
 
         // Default is TRUE (1) if no record exists.
@@ -478,12 +497,17 @@ class scanner {
      * Check for activities with completion tracking disabled.
      *
      * The Announcements (news) forum is excluded because it ships without
-     * completion tracking by design and cannot be meaningfully configured.
+     * completion tracking by design and cannot be meaningfully configured. Modules
+     * that do not support completion (e.g. subsections) are excluded too.
      *
      * @return array List of issues.
      */
     protected function scan_completion_disabled(): array {
-        if (empty($this->course->enablecompletion)) {
+        global $CFG;
+        require_once($CFG->libdir . '/completionlib.php');
+
+        // Covers both the site setting and the course setting.
+        if (!(new \completion_info($this->course))->is_enabled()) {
             return [];
         }
         $issues = [];
@@ -492,7 +516,7 @@ class scanner {
             if ($cm->modname == 'label' || !$cm->visible) {
                 continue;
             }
-            if (isset($newsforumcmids[$cm->id])) {
+            if (isset($newsforumcmids[$cm->id]) || !plugin_supports('mod', $cm->modname, FEATURE_COMPLETION, true)) {
                 continue;
             }
 

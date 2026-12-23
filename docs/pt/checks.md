@@ -11,7 +11,7 @@ Cada verificação roda sobre as atividades **visíveis para os estudantes**; at
 | 5 | Tarefas | Sem data de entrega, sem descrição, envios aguardando correção |
 | 6 | Questionários | Sem questões, sem data de fechamento e sem limite de tempo, tentativas aguardando correção manual |
 | 7 | Fóruns | Sem tópicos de discussão; sem descrição (o Fórum de Avisos é excluído) |
-| 8 | Rastreamento de conclusão | Atividades visíveis com rastreamento de conclusão desligado, quando o curso tem conclusão habilitada |
+| 8 | Rastreamento de conclusão | Atividades visíveis com rastreamento de conclusão desligado, quando a conclusão está habilitada no site e no curso; módulos sem suporte a conclusão ficam de fora |
 | 9 | Seções vazias | Seções visíveis do curso sem atividades e sem resumo |
 
 ### Como "aguardando correção" é contado

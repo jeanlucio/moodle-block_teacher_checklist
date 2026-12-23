@@ -25,7 +25,7 @@
 namespace block_teacher_checklist;
 
 use block_teacher_checklist\privacy\provider;
-use core\event\course_deleted;
+use core\event\course_content_deleted;
 
 /**
  * Class observer
@@ -36,17 +36,17 @@ use core\event\course_deleted;
  */
 class observer {
     /**
-     * Deletes all checklist items belonging to a course that has just been deleted.
+     * Deletes all checklist items of a course whose content has just been removed.
      *
      * Checklist rows are keyed by courseid, not by block instance, so removing the block from
-     * a page must not delete them, but Moodle never cascades this table on its own when the
-     * whole course is removed. Reuses the privacy provider's context-scoped delete so both
-     * code paths stay in sync.
+     * a page must not delete them, but Moodle never cascades this table on its own. Core fires
+     * this event both when a course is deleted and when a restore deletes the existing content.
+     * Reuses the privacy provider's context-scoped delete so both code paths stay in sync.
      *
-     * @param course_deleted $event
+     * @param course_content_deleted $event Event fired after the content of the course was removed.
      * @return void
      */
-    public static function course_deleted(course_deleted $event): void {
+    public static function course_content_deleted(course_content_deleted $event): void {
         provider::delete_data_for_all_users_in_context($event->get_context());
     }
 }

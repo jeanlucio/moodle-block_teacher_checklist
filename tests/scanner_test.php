@@ -567,4 +567,49 @@ final class scanner_test extends advanced_testcase {
         $moduleissues = array_filter($issues, fn($i) => strpos($i['subtype'], 'mod_') === 0);
         $this->assertEmpty($moduleissues, 'Hidden activities must not produce module issues.');
     }
+
+    /**
+     * Returns the completion issues of the test course, after enabling completion on the course.
+     *
+     * @return array
+     */
+    private function completion_issues(): array {
+        global $DB;
+
+        $DB->set_field('course', 'enablecompletion', 1, ['id' => $this->course->id]);
+        $scanner = new scanner(get_course($this->course->id));
+
+        return array_values(array_filter(
+            $scanner->get_all_issues(),
+            fn($issue) => $issue['subtype'] === 'completion_disabled'
+        ));
+    }
+
+    /**
+     * With completion disabled for the whole site nothing can be configured, so nothing is flagged.
+     */
+    public function test_scan_completion_skipped_when_site_completion_off(): void {
+        $this->getDataGenerator()->create_module('page', [
+            'course' => $this->course->id,
+            'completion' => COMPLETION_TRACKING_NONE,
+        ]);
+        set_config('enablecompletion', 0);
+
+        $this->assertSame([], $this->completion_issues());
+    }
+
+    /**
+     * Modules that do not support completion are never flagged, unlike the others.
+     */
+    public function test_scan_completion_ignores_modules_without_completion_support(): void {
+        $page = $this->getDataGenerator()->create_module('page', [
+            'course' => $this->course->id,
+            'completion' => COMPLETION_TRACKING_NONE,
+        ]);
+        $this->getDataGenerator()->create_module('subsection', ['course' => $this->course->id, 'section' => 1]);
+
+        $issues = $this->completion_issues();
+
+        $this->assertEquals([$page->cmid], array_column($issues, 'docid'));
+    }
 }

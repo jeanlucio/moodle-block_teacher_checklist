@@ -150,7 +150,7 @@ final class external_test extends advanced_testcase {
             'auto',
             'course',
             0,
-            1
+            2
         );
 
         $count = $DB->count_records('block_teacher_checklist', [
@@ -162,7 +162,7 @@ final class external_test extends advanced_testcase {
         $this->assertEquals(1, $count, 'No duplicate record should be created.');
 
         $record = $DB->get_record('block_teacher_checklist', ['id' => $id]);
-        $this->assertEquals(1, (int)$record->status);
+        $this->assertEquals(2, (int)$record->status);
     }
 
     /**
@@ -252,7 +252,7 @@ final class external_test extends advanced_testcase {
             'auto',
             'gradebook',
             -1,
-            1
+            2
         );
 
         $record = $DB->get_record('block_teacher_checklist', ['id' => $id]);
@@ -286,5 +286,82 @@ final class external_test extends advanced_testcase {
         $updated = $DB->get_record('block_teacher_checklist', ['id' => $recordid]);
         $this->assertEquals(1, (int)$updated->status);
         $this->assertEquals($this->teacher->id, (int)$updated->userid);
+    }
+
+    /**
+     * Combinations the interface never sends must be rejected without writing anything.
+     *
+     * @param string $type Item type.
+     * @param string $subtype Item subtype.
+     * @param int $docid Document ID.
+     * @param int $status Requested status.
+     * @dataProvider invalid_item_provider
+     */
+    public function test_toggle_rejects_invalid_combinations(string $type, string $subtype, int $docid, int $status): void {
+        global $DB;
+
+        try {
+            external::toggle_item_status($this->course->id, $type, $subtype, $docid, $status);
+            $this->fail('An invalid_parameter_exception was expected.');
+        } catch (\invalid_parameter_exception $e) {
+            $this->assertEquals(0, $DB->count_records('block_teacher_checklist'));
+        }
+    }
+
+    /**
+     * Data provider: combinations that must be rejected by toggle_item_status.
+     *
+     * @return array<string, array>
+     */
+    public static function invalid_item_provider(): array {
+        return [
+            'unknown type' => ['other', 'course', 0, 2],
+            'type longer than the column' => [str_repeat('a', 21), 'course', 0, 2],
+            'unknown automatic subtype' => ['auto', 'mod_unknown', 0, 2],
+            'subtype longer than the column' => ['auto', str_repeat('a', 51), 0, 2],
+            'automatic item marked as done' => ['auto', 'course', 0, 1],
+            'unknown config subtype' => ['config', 'other', 0, 1],
+            'second scan switch row' => ['config', 'scan_enabled', 1, 1],
+            'ignored scan switch' => ['config', 'scan_enabled', 0, 2],
+        ];
+    }
+
+    /**
+     * The scan switch is still accepted in both positions and keeps a single row.
+     */
+    public function test_toggle_scan_switch(): void {
+        global $DB;
+
+        external::toggle_item_status($this->course->id, 'config', 'scan_enabled', 0, 0);
+        external::toggle_item_status($this->course->id, 'config', 'scan_enabled', 0, 1);
+
+        $this->assertEquals(1, $DB->get_field('block_teacher_checklist', 'status', ['courseid' => $this->course->id]));
+    }
+
+    /**
+     * A request for a manual item must not change an automatic or config row of the same course.
+     */
+    public function test_toggle_manual_does_not_reach_other_types(): void {
+        global $DB;
+
+        external::toggle_item_status($this->course->id, 'config', 'scan_enabled', 0, 1);
+        $id = $DB->get_field('block_teacher_checklist', 'id', ['courseid' => $this->course->id]);
+
+        external::toggle_item_status($this->course->id, 'manual', '', (int) $id, 2);
+
+        $this->assertEquals(1, $DB->get_field('block_teacher_checklist', 'status', ['id' => $id]));
+    }
+
+    /**
+     * Every subtype the scanner can produce must be accepted when the teacher ignores it.
+     */
+    public function test_toggle_accepts_every_scanner_subtype(): void {
+        global $DB;
+
+        foreach (scanner::AUTO_SUBTYPES as $subtype) {
+            external::toggle_item_status($this->course->id, 'auto', $subtype, 0, 2);
+        }
+
+        $this->assertEquals(count(scanner::AUTO_SUBTYPES), $DB->count_records('block_teacher_checklist'));
     }
 }

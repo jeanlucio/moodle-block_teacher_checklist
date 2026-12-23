@@ -11,7 +11,7 @@ Each check runs on the activities that are **visible to students**; hidden activ
 | 5 | Assignments | Missing due date, missing description, submissions awaiting grading |
 | 6 | Quizzes | No questions, no close date and no time limit, attempts awaiting manual grading |
 | 7 | Forums | No discussion topics; no description (the Announcements forum is excluded) |
-| 8 | Completion tracking | Visible activities with completion tracking disabled, when the course has completion enabled |
+| 8 | Completion tracking | Visible activities with completion tracking disabled, when completion is enabled on the site and in the course; modules that do not support completion are left out |
 | 9 | Empty sections | Visible course sections with no activities and no summary |
 
 ### How "awaiting grading" is counted
