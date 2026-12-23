@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [v1.3.5] — 2026-12-23
+
+### Fixed
+
+- **Completion warnings that could not be solved** — no activity is reported as
+  missing completion tracking when completion is disabled for the whole site, and
+  activities that do not support completion, such as subsections and question
+  banks, are left out.
+- **Old checklist after a restore** — restoring over a course and deleting its
+  content first now removes the previous checklist items too, including manual
+  tasks, and takes the automatic scan setting from the backup.
+- **Invalid requests accepted** — the service that updates an item now rejects
+  values that the checklist screens never send.
+- **Duplicated requests** — when the block was also shown on the full checklist
+  page, each action was sent to the server twice.
+- **Privacy requests on large sites** — the checklist table is now indexed by
+  user.
+
 ## [v1.3.4] — 2026-12-14
 
 ### Fixed
