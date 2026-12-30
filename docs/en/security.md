@@ -1,4 +1,4 @@
-# 🔐 Security & Compliance
+# 🔐 Security & Privacy
 
 * **Capability-based access:** the block, the dashboard and the status web service all require `moodle/course:update` in the course context.
 * **Course isolation:** a manual item is always looked up together with the course it was requested for, so editing one course never reaches another course's items.

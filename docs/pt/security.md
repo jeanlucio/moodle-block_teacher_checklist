@@ -1,4 +1,4 @@
-# 🔐 Segurança e Conformidade
+# 🔐 Segurança e Privacidade
 
 * **Acesso por capability:** o bloco, o painel e o web service de status exigem `moodle/course:update` no contexto do curso.
 * **Isolamento por curso:** um item manual é sempre buscado junto com o curso pedido, então editar um curso nunca alcança os itens de outro.
